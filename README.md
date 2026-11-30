@@ -1,0 +1,1 @@
+# fundamental_of_generative_ai_project
