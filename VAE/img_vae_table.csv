@@ -1,0 +1,8 @@
+,accuracy,macro-F1
+A clean->clean,0.9477,0.9435
+B clean->corrupted,0.0664,0.0327
+D clean->vae,0.7018,0.6555
+C corrupted->corrupted,0.8389,0.8204
+E vae->vae,0.8565,0.8366
+recovered D (vae),0.7211,0.6838
+recovered E (vae),0.8965,0.8827

@@ -1,0 +1,7 @@
+,,RMSE,MAE,PSNR (dB)
+corrupted (zeros),all missing,0.7195,0.6827,2.8592
+corrupted (zeros),block,0.6587,0.6127,3.6258
+corrupted (zeros),scattered,0.7745,0.7513,2.2197
+VAE,all missing,0.0825,0.0481,21.6719
+VAE,block,0.1089,0.0721,19.2623
+VAE,scattered,0.0431,0.0246,27.312
