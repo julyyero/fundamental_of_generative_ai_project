@@ -1,0 +1,8 @@
+# outputs: keep the small results (figures, tables, P(k) reconstruction),
+# not the image reconstructions (166 MB, over GitHub's limit) nor the image checkpoint
+outputs/*
+!outputs/*.png
+!outputs/*.csv
+!outputs/*.npy
+!outputs/pk_diffusion.pt
+__pycache__/
