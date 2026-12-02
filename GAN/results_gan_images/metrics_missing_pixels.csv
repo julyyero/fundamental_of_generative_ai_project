@@ -1,0 +1,4 @@
+,MAE (missing px),MSE (missing px),"PSNR (missing px, dB)"
+mean fill,0.17209,0.05374,12.69666
+OpenCV inpaint,0.06919,0.01767,17.52862
+GAN,0.06026,0.01006,19.97607
