@@ -30,8 +30,8 @@ except ImportError:
     print("opencv not installed (pip install opencv-python): the inpaint baseline is skipped")
 
 QUICK = os.environ.get("QUICK") == "1"
-DATA_DIR = Path(os.environ.get("TRACK1_DATA", r"C:\Users\charl\OneDrive\Bureau\ESILV\A4\Fundementals of GenAI\Project\main\data"))
-OUT = Path("results_gan_images"); OUT.mkdir(exist_ok=True)
+DATA_DIR = Path(os.environ.get("TRACK1_DATA", Path(__file__).resolve().parent.parent / "data"))
+OUT = Path(__file__).resolve().parent / "results_gan_images"; OUT.mkdir(exist_ok=True)
 SEED = 0
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 EPOCHS = 5
@@ -166,9 +166,12 @@ if QUICK:
 img = Xte_c.astype(np.float32) / 255
 
 @torch.no_grad()
-def gan_fill():
-    X = torch.from_numpy(Xte_c).permute(0, 3, 1, 2).contiguous()
-    Mo = torch.from_numpy(~Mte_miss).unsqueeze(1)
+def gan_fill(Xc_=None, Mmiss=None):
+    """fill the missing pixels of corrupted images (default: test set); observed pixels are kept"""
+    Xc_ = Xte_c if Xc_ is None else Xc_
+    Mmiss = Mte_miss if Mmiss is None else Mmiss
+    X = torch.from_numpy(Xc_).permute(0, 3, 1, 2).contiguous()
+    Mo = torch.from_numpy(~Mmiss).unsqueeze(1)
     out = []
     for i in range(0, len(X), 256):
         x, m = get(X, Mo, torch.arange(i, min(i + 256, len(X))))
@@ -185,6 +188,16 @@ if cv2 is not None:
                   for i in range(len(Xte_c))]).astype(np.float32) / 255
     rec["OpenCV inpaint"] = r
 rec["GAN"] = gan_fill()
+
+# reconstruction of the 3 splits, same keys as the given files: needed for the task-level
+# evaluation (config E trains the CNN on reconstructed images), see evaluation/eval_images.py
+if not QUICK:
+    save = {}
+    for s_ in ("train", "val", "test"):
+        r = (gan_fill(corr[f"{s_}_images"], corr[f"{s_}_mask"]) * 255).round().astype(np.uint8)
+        r[~corr[f"{s_}_mask"]] = corr[f"{s_}_images"][~corr[f"{s_}_mask"]]
+        save[f"{s_}_images"], save[f"{s_}_labels"] = r, corr[f"{s_}_labels"]
+    np.savez_compressed(OUT / "bloodmnist_64_gan.npz", **save)
 
 # ------------------------------------------------------------------ data-level metrics (missing pixels only)
 rows = {}

@@ -9,6 +9,7 @@ which is therefore never observed.
 Output: outputs/bloodmnist_64_diffusion.npz with the same keys as the given
 files ({train,val,test}_images and _labels), ready for the CNN.
 """
+import os
 import time
 
 import numpy as np
@@ -24,7 +25,11 @@ BATCH = 64
 LR = 2e-4
 T = 500              # diffusion steps for training
 DDIM_STEPS = 50      # steps used for sampling
-SKIP_TRAIN = False   # True: reuse outputs/bloodmnist_diffusion.pt and only do the sampling
+# SKIP_TRAIN=1: reuse outputs/bloodmnist_diffusion.pt and only do the sampling
+SKIP_TRAIN = os.environ.get("SKIP_TRAIN", "0") == "1"
+# images per sampling batch: 256 needs more than 8 GB of GPU memory (on an
+# 8 GB card Windows then spills to system memory and sampling becomes ~20x slower)
+SAMPLE_BATCH = int(os.environ.get("SAMPLE_BATCH", 256))
 
 
 # ---------------------------------------------------------------- network (U-Net)
@@ -206,12 +211,12 @@ def main():
     for split in ("train", "val", "test"):
         imgs, mask = d[f"{split}_images"], d[f"{split}_mask"]
         recs = []
-        for i in range(0, len(imgs), 256):
-            x, o = to_tensor(imgs[i:i + 256], mask[i:i + 256], dev)
+        for i in range(0, len(imgs), SAMPLE_BATCH):
+            x, o = to_tensor(imgs[i:i + SAMPLE_BATCH], mask[i:i + SAMPLE_BATCH], dev)
             torch.manual_seed(i)
             r = sample_ddim(model, sch, x, o, clip=1.0, steps=DDIM_STEPS)
             recs.append(((r.clamp(-1, 1) + 1) * 127.5).round().byte().permute(0, 2, 3, 1).cpu().numpy())
-            print(f"{split}: {min(i + 256, len(imgs))}/{len(imgs)}")
+            print(f"{split}: {min(i + SAMPLE_BATCH, len(imgs))}/{len(imgs)}", flush=True)
         rec = np.concatenate(recs)
         rec[~mask] = imgs[~mask]  # observed pixels are kept
         out[f"{split}_images"], out[f"{split}_labels"] = rec, d[f"{split}_labels"]

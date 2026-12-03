@@ -1,0 +1,100 @@
+device: mps
+params: 15026819
+epoch 1/25  loss 0.8709  (222s)
+epoch 2/25  loss 0.2565  (430s)
+epoch 3/25  loss 0.0919  (11543s)
+epoch 4/25  loss 0.0672  (40115s)
+epoch 5/25  loss 0.0562  (45338s)
+epoch 6/25  loss 0.0495  (45507s)
+epoch 7/25  loss 0.0443  (45671s)
+epoch 8/25  loss 0.0430  (45839s)
+epoch 9/25  loss 0.0402  (46014s)
+epoch 10/25  loss 0.0376  (46193s)
+epoch 11/25  loss 0.0365  (46383s)
+epoch 12/25  loss 0.0366  (46567s)
+epoch 13/25  loss 0.0355  (46755s)
+epoch 14/25  loss 0.0322  (46946s)
+epoch 15/25  loss 0.0339  (47142s)
+epoch 16/25  loss 0.0318  (47339s)
+epoch 17/25  loss 0.0301  (47547s)
+epoch 18/25  loss 0.0311  (47747s)
+epoch 19/25  loss 0.0304  (47949s)
+epoch 20/25  loss 0.0307  (48147s)
+epoch 21/25  loss 0.0297  (48354s)
+epoch 22/25  loss 0.0300  (48556s)
+epoch 23/25  loss 0.0290  (48759s)
+epoch 24/25  loss 0.0301  (48966s)
+epoch 25/25  loss 0.0284  (49167s)
+train: 256/11959
+train: 512/11959
+train: 768/11959
+train: 1024/11959
+train: 1280/11959
+train: 1536/11959
+train: 1792/11959
+train: 2048/11959
+train: 2304/11959
+train: 2560/11959
+train: 2816/11959
+train: 3072/11959
+train: 3328/11959
+train: 3584/11959
+train: 3840/11959
+train: 4096/11959
+train: 4352/11959
+train: 4608/11959
+train: 4864/11959
+train: 5120/11959
+train: 5376/11959
+train: 5632/11959
+train: 5888/11959
+train: 6144/11959
+train: 6400/11959
+train: 6656/11959
+train: 6912/11959
+train: 7168/11959
+train: 7424/11959
+train: 7680/11959
+train: 7936/11959
+train: 8192/11959
+train: 8448/11959
+train: 8704/11959
+train: 8960/11959
+train: 9216/11959
+train: 9472/11959
+train: 9728/11959
+train: 9984/11959
+train: 10240/11959
+train: 10496/11959
+train: 10752/11959
+train: 11008/11959
+train: 11264/11959
+train: 11520/11959
+train: 11776/11959
+train: 11959/11959
+val: 256/1712
+val: 512/1712
+val: 768/1712
+val: 1024/1712
+val: 1280/1712
+val: 1536/1712
+val: 1712/1712
+test: 256/3421
+test: 512/3421
+test: 768/3421
+test: 1024/3421
+test: 1280/3421
+test: 1536/3421
+test: 1792/3421
+test: 2048/3421
+test: 2304/3421
+test: 2560/3421
+test: 2816/3421
+test: 3072/3421
+test: 3328/3421
+test: 3421/3421
+saved Diffusion/outputs/bloodmnist_64_diffusion.npz
+train: MAE 0.0755  RMSE 0.1478 (missing pixels, [0,1] scale)
+val: MAE 0.0764  RMSE 0.1490 (missing pixels, [0,1] scale)
+test: MAE 0.0759  RMSE 0.1484 (missing pixels, [0,1] scale)
+saved Diffusion/outputs/bloodmnist_diffusion_grid.png

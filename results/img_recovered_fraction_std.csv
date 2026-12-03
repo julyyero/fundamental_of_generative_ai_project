@@ -1,0 +1,12 @@
+,accuracy,macro-F1
+C corrupted->corrupted,0.0029,0.0055
+D clean->mean fill,0.0175,0.0205
+E mean fill->mean fill,0.007,0.0044
+D clean->opencv,0.0139,0.0088
+E opencv->opencv,0.0076,0.0088
+D clean->vae,0.0131,0.0061
+E vae->vae,0.0034,0.0038
+D clean->gan,0.0107,0.0071
+E gan->gan,0.0093,0.0093
+D clean->diffusion,0.0266,0.0176
+E diffusion->diffusion,0.0123,0.0062

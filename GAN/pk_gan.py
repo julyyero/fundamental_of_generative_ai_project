@@ -29,8 +29,8 @@ from sklearn.metrics import r2_score
 
 # ------------------------------------------------------------------ config
 QUICK = os.environ.get("QUICK") == "1"
-DATA_DIR = Path(os.environ.get("TRACK1_DATA", r"C:\Users\charl\OneDrive\Bureau\ESILV\A4\Fundementals of GenAI\Project\main\data"))
-OUT = Path("results_gan"); OUT.mkdir(exist_ok=True)
+DATA_DIR = Path(os.environ.get("TRACK1_DATA", Path(__file__).resolve().parent.parent / "data"))
+OUT = Path(__file__).resolve().parent / "results_gan"; OUT.mkdir(exist_ok=True)
 SEED = 0
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 PARAMS = ["Om", "Ob", "h", "ns", "s8"]

@@ -1,0 +1,75 @@
+
+RMSE on log10 P(k), missing bins, test set
+                   all  k < 0.1  0.1 - 1   k > 1    bias
+method                                                 
+Mean           0.1902   0.2927   0.1940  0.1828 -0.0111
+KNN            0.0264   0.1307   0.0192  0.0109 -0.0007
+Interpolation  0.0307   0.1766   0.0068  0.0008 -0.0019
+VAE            0.0172   0.0844   0.0129  0.0074  0.0008
+GAN            0.0344   0.1523   0.0249  0.0214 -0.0013
+Diffusion      0.0129   0.0712   0.0062  0.0025 -0.0004
+
+calibration (expected 0.68 / 0.95)
+            within 1 std  within 2 std  median std  median |error|
+method                                                           
+VAE               0.185         0.355       0.001           0.004
+Diffusion         0.502         0.810       0.002           0.002
+seed 0: A 0.797  B -0.356  C 0.366  D mean -0.363  E mean 0.367  D knn 0.409  E knn 0.511  D interp -0.047  E interp 0.589  D vae 0.456  E vae 0.504  D gan 0.359  E gan 0.455  D diffusion 0.578  E diffusion 0.628
+seed 1: A 0.802  B -0.449  C 0.351  D mean -0.426  E mean 0.351  D knn 0.425  E knn 0.513  D interp 0.015  E interp 0.601  D vae 0.489  E vae 0.510  D gan 0.392  E gan 0.461  D diffusion 0.603  E diffusion 0.625
+seed 2: A 0.792  B -0.378  C 0.352  D mean -0.368  E mean 0.354  D knn 0.419  E knn 0.503  D interp -0.020  E interp 0.589  D vae 0.487  E vae 0.507  D gan 0.359  E gan 0.457  D diffusion 0.613  E diffusion 0.626
+seed 3: A 0.780  B -0.355  C 0.362  D mean -0.351  E mean 0.362  D knn 0.411  E knn 0.501  D interp 0.007  E interp 0.599  D vae 0.468  E vae 0.499  D gan 0.344  E gan 0.451  D diffusion 0.586  E diffusion 0.625
+seed 4: A 0.800  B -0.389  C 0.377  D mean -0.377  E mean 0.376  D knn 0.419  E knn 0.511  D interp 0.008  E interp 0.599  D vae 0.493  E vae 0.482  D gan 0.374  E gan 0.438  D diffusion 0.611  E diffusion 0.617
+
+R2 on the test set, mean over 5 seeds
+                            Om     Ob      h     ns     s8   mean
+A clean->clean          0.985  0.541  0.568  0.881  0.995  0.794
+B clean->corrupted      0.292 -1.094 -1.258 -0.279  0.412 -0.385
+C corrupted->corrupted  0.529 -0.014  0.085  0.243  0.966  0.362
+D clean->mean           0.289 -1.046 -1.265 -0.276  0.413 -0.377
+E mean->mean            0.530 -0.013  0.089  0.237  0.965  0.362
+D clean->knn            0.738 -0.252  0.095  0.510  0.992  0.416
+E knn->knn              0.819 -0.004  0.164  0.565  0.994  0.508
+D clean->interp         0.732 -2.032 -0.054  0.324  0.992 -0.008
+E interp->interp        0.952  0.083  0.254  0.694  0.995  0.595
+D clean->vae            0.797 -0.084  0.154  0.533  0.993  0.479
+E vae->vae              0.807 -0.007  0.185  0.523  0.993  0.500
+D clean->gan            0.639 -0.103 -0.098  0.405  0.987  0.366
+E gan->gan              0.649  0.049  0.092  0.485  0.988  0.452
+D clean->diffusion      0.925  0.084  0.254  0.731  0.995  0.598
+E diffusion->diffusion  0.951  0.132  0.301  0.741  0.995  0.624
+
+std over seeds
+                            Om     Ob      h     ns     s8   mean
+A clean->clean          0.001  0.020  0.021  0.009  0.001  0.008
+B clean->corrupted      0.009  0.175  0.082  0.027  0.006  0.034
+C corrupted->corrupted  0.010  0.021  0.025  0.027  0.002  0.010
+D clean->mean           0.007  0.164  0.078  0.023  0.006  0.026
+E mean->mean            0.010  0.018  0.023  0.030  0.003  0.009
+D clean->knn            0.012  0.017  0.034  0.007  0.002  0.006
+E knn->knn              0.007  0.023  0.025  0.007  0.001  0.005
+D clean->interp         0.037  0.106  0.042  0.107  0.003  0.023
+E interp->interp        0.005  0.021  0.017  0.010  0.002  0.006
+D clean->vae            0.013  0.040  0.035  0.020  0.001  0.014
+E vae->vae              0.007  0.020  0.020  0.011  0.002  0.010
+D clean->gan            0.009  0.020  0.064  0.014  0.002  0.016
+E gan->gan              0.003  0.027  0.018  0.008  0.003  0.008
+D clean->diffusion      0.004  0.030  0.033  0.015  0.001  0.014
+E diffusion->diffusion  0.004  0.008  0.012  0.004  0.002  0.004
+
+fraction of clean performance recovered
+                            Om     Ob      h     ns     s8   mean
+C corrupted->corrupted  0.342  0.661  0.735  0.450  0.950  0.633
+D clean->mean          -0.005  0.029 -0.004  0.003  0.002  0.007
+E mean->mean            0.344  0.661  0.738  0.444  0.949  0.634
+D clean->knn            0.643  0.515  0.741  0.680  0.994  0.680
+E knn->knn              0.761  0.667  0.779  0.727  0.998  0.757
+D clean->interp         0.635 -0.573  0.659  0.519  0.994  0.320
+E interp->interp        0.952  0.720  0.828  0.838  1.000  0.832
+D clean->vae            0.729  0.618  0.773  0.700  0.996  0.733
+E vae->vae              0.743  0.665  0.790  0.691  0.996  0.751
+D clean->gan            0.501  0.606  0.635  0.589  0.986  0.637
+E gan->gan              0.515  0.699  0.739  0.658  0.987  0.710
+D clean->diffusion      0.913  0.721  0.828  0.870  1.000  0.834
+E diffusion->diffusion  0.952  0.750  0.853  0.879  1.000  0.856
+
+saved in C:\Users\Thomas\Desktop\Charles\fundamental_of_generative_ai_project\results

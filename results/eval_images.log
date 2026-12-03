@@ -1,0 +1,84 @@
+{'train': (11959, 64, 64, 3), 'val': (1712, 64, 64, 3), 'test': (3421, 64, 64, 3)} missing: 0.494
+VAE images rebuilt from VAE/img_vae.pt
+
+pixel error on the missing pixels of the test set ([0,1] scale)
+                    RMSE (all missing)  ...  RMSE (scattered)
+method                                 ...                  
+Corrupted (zeros)              0.7195  ...            0.7745
+Mean fill                      0.2315  ...            0.1781
+OpenCV inpaint                 0.1329  ...            0.0449
+VAE                            0.0825  ...            0.0431
+GAN                            0.1003  ...            0.0451
+Diffusion                      0.1479  ...            0.0283
+
+[6 rows x 5 columns]
+share of missing pixels in the block: 0.495
+seed 0: A 0.946  B 0.061  C 0.833  D mean fill 0.429  E mean fill 0.844  D opencv 0.660  E opencv 0.882  D vae 0.674  E vae 0.857  D gan 0.654  E gan 0.861  D diffusion 0.694  E diffusion 0.825
+seed 1: A 0.943  B 0.143  C 0.837  D mean fill 0.447  E mean fill 0.838  D opencv 0.659  E opencv 0.897  D vae 0.673  E vae 0.856  D gan 0.664  E gan 0.849  D diffusion 0.664  E diffusion 0.812
+seed 2: A 0.951  B 0.080  C 0.834  D mean fill 0.445  E mean fill 0.842  D opencv 0.664  E opencv 0.885  D vae 0.678  E vae 0.857  D gan 0.668  E gan 0.854  D diffusion 0.686  E diffusion 0.830
+
+test scores, mean over 3 seeds
+                         accuracy  macro-F1
+A clean->clean            0.9469    0.9429
+B clean->corrupted        0.0947    0.0367
+C corrupted->corrupted    0.8347    0.8115
+D clean->mean fill        0.4403    0.2872
+E mean fill->mean fill    0.8414    0.8210
+D clean->opencv           0.6610    0.6181
+E opencv->opencv          0.8881    0.8746
+D clean->vae              0.6750    0.6270
+E vae->vae                0.8569    0.8380
+D clean->gan              0.6621    0.6269
+E gan->gan                0.8545    0.8355
+D clean->diffusion        0.6813    0.6393
+E diffusion->diffusion    0.8227    0.8053
+
+std over seeds
+                         accuracy  macro-F1
+A clean->clean            0.0033    0.0025
+B clean->corrupted        0.0350    0.0174
+C corrupted->corrupted    0.0018    0.0031
+D clean->mean fill        0.0084    0.0060
+E mean fill->mean fill    0.0028    0.0016
+D clean->opencv           0.0021    0.0052
+E opencv->opencv          0.0062    0.0078
+D clean->vae              0.0024    0.0039
+E vae->vae                0.0004    0.0011
+D clean->gan              0.0057    0.0118
+E gan->gan                0.0052    0.0062
+D clean->diffusion        0.0125    0.0104
+E diffusion->diffusion    0.0075    0.0044
+
+fraction of clean performance recovered
+                         accuracy  macro-F1
+C corrupted->corrupted     0.868     0.855
+D clean->mean fill         0.406     0.276
+E mean fill->mean fill     0.876     0.865
+D clean->opencv            0.665     0.642
+E opencv->opencv           0.931     0.925
+D clean->vae               0.681     0.651
+E vae->vae                 0.894     0.884
+D clean->gan               0.666     0.651
+E gan->gan                 0.892     0.881
+D clean->diffusion         0.688     0.665
+E diffusion->diffusion     0.854     0.848
+
+F1 per class
+                         basophil  eosinophil  ...  neutrophil  platelet
+A clean->clean             0.930       0.990  ...       0.960     0.997
+B clean->corrupted         0.120       0.001  ...       0.000     0.000
+C corrupted->corrupted     0.711       0.952  ...       0.891     0.937
+D clean->mean fill         0.305       0.737  ...       0.452     0.679
+E mean fill->mean fill     0.742       0.949  ...       0.889     0.941
+D clean->opencv            0.272       0.953  ...       0.532     0.671
+E opencv->opencv           0.820       0.968  ...       0.918     0.966
+D clean->vae               0.204       0.941  ...       0.516     0.830
+E vae->vae                 0.784       0.953  ...       0.897     0.959
+D clean->gan               0.267       0.880  ...       0.508     0.871
+E gan->gan                 0.779       0.951  ...       0.892     0.946
+D clean->diffusion         0.539       0.817  ...       0.695     0.815
+E diffusion->diffusion     0.755       0.925  ...       0.863     0.936
+
+[13 rows x 8 columns]
+
+saved in C:\Users\Thomas\Desktop\Charles\fundamental_of_generative_ai_project\results

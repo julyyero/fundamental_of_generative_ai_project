@@ -32,7 +32,8 @@ gives an uncertainty). Same split as `reference_baselines.ipynb`.
 Training masks look like the real corruption (square block + random pixels).
 The real block always covers the centre, so we place our block anywhere in
 the image. Sampling with DDIM in 50 steps (Song et al., 2021) to make it
-faster (about 2.5 h on a Mac, 17 000 images).
+faster (17 000 images: about 2.5 h on a Mac; on an NVIDIA GPU with 8 GB use
+`SAMPLE_BATCH=64`, about 25 min of training + 20 min of sampling).
 
 ## Run
 
@@ -40,15 +41,20 @@ Data in `data/` at the root of the repo. Settings are at the top of each script.
 
 ```bash
 python Diffusion/diffusion_pk.py
-python Diffusion/diffusion_images.py
+python Diffusion/diffusion_images.py   # SAMPLE_BATCH=64 on an 8 GB GPU, SKIP_TRAIN=1 to only sample
 python Diffusion/eval_pk_reference.py   # configs A, B, D, E for P(k)
 ```
 
 In `outputs/`: `pk_diffusion_recon.npy` (reconstructed log10 P(k)),
 `pk_diffusion_std.npy`, `pk_reference_diffusion.csv`, `bloodmnist_diffusion_grid.png`.
-The reconstructed images (`bloodmnist_64_diffusion.npz`, 166 MB) are too big for GitHub.
+The reconstructed images (`bloodmnist_64_diffusion.npz`, about 170 MB) are too big for GitHub.
+
+`images_train.log` is the run used in the final report (NVIDIA GPU), `images_train_mac.log` the first run (Apple GPU).
 
 ## Results
+
+The numbers below come from this folder's own scripts. The final, unified numbers
+(every method, same MLP / CNN, several seeds) are in the main [README](../README.md) and in `results/`.
 
 **P(k), data level** (RMSE on log10 P(k), missing bins of the test set)
 
@@ -89,4 +95,5 @@ clean data.
 The diffusion images are sharp and realistic, but the pixel error favours
 blurry images, so the local average wins on this metric. In the grid we can
 see some wrong but plausible reconstructions (nucleus removed, lobes moved),
-which is a risk for medical use. CNN evaluation (D, E) still to do.
+which is a risk for medical use. The CNN evaluation (configs D and E) is done by
+`evaluation/eval_images.py`, see the main README.
