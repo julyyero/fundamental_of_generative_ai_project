@@ -47,16 +47,11 @@ python Diffusion/eval_images_diffusion.py   # configs A to E for the images (CNN
 ```
 
 In `outputs/`: `pk_diffusion_recon.npy` (reconstructed log10 P(k)),
-<<<<<<< HEAD
-`pk_diffusion_std.npy`, `pk_reference_diffusion.csv`, `bloodmnist_diffusion_grid.png`.
+`pk_diffusion_std.npy`, `pk_reference_diffusion.csv`, `img_reference_diffusion.csv`,
+`bloodmnist_diffusion_grid.png`.
 The reconstructed images (`bloodmnist_64_diffusion.npz`, about 170 MB) are too big for GitHub.
 
 `images_train.log` is the run used in the final report (NVIDIA GPU), `images_train_mac.log` the first run (Apple GPU).
-=======
-`pk_diffusion_std.npy`, `pk_reference_diffusion.csv`, `img_reference_diffusion.csv`,
-`bloodmnist_diffusion_grid.png`.
-The reconstructed images (`bloodmnist_64_diffusion.npz`, 166 MB) are too big for GitHub.
->>>>>>> dbe64870e0c23f50fe27f36e697299400d1b664f
 
 ## Results
 
@@ -102,10 +97,6 @@ clean data.
 The diffusion images are sharp and realistic, but the pixel error favours
 blurry images, so the local average wins on this metric. In the grid we can
 see some wrong but plausible reconstructions (nucleus removed, lobes moved),
-<<<<<<< HEAD
-which is a risk for medical use. The CNN evaluation (configs D and E) is done by
-`evaluation/eval_images.py`, see the main README.
-=======
 which is a risk for medical use.
 
 **BloodMNIST, task level** (`eval_images_diffusion.py`, same CNN, seed and
@@ -125,5 +116,5 @@ nothing compared to training directly on the corrupted images (C). The CNN
 already copes well with 50 % missing pixels, and the invented details of the
 diffusion model do not add information about the class. B and C are a bit
 different from the VAE run (0.066 / 0.839) because training on the Apple GPU
-is not fully deterministic.
->>>>>>> dbe64870e0c23f50fe27f36e697299400d1b664f
+is not fully deterministic. The final numbers (3 seeds, every method) are
+in the main README, computed by `evaluation/eval_images.py`.
