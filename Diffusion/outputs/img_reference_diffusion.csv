@@ -1,0 +1,9 @@
+,accuracy,macro-F1
+A clean->clean,0.9477,0.9455
+B clean->corrupted,0.083,0.049
+C corrupted->corrupted,0.829,0.8085
+D clean->diffusion,0.6685,0.6294
+E diffusion->diffusion,0.8258,0.8035
+recovered C,0.8627,0.8472
+recovered D,0.6771,0.6474
+recovered E,0.859,0.8416
