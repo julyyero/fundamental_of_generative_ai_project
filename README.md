@@ -2,6 +2,8 @@
 
 Project for *Introduction to Generative AI*, Track 1 ([subject](track1_corrupted_data.pdf)).
 
+**Authors:** Julie Yerolymos, Franck FONDJA, Charles LEONELLI-WENDLING (ESILV A4)
+
 We fill in the missing parts of two corrupted datasets with a VAE, a GAN and a diffusion model, compare them with simple baselines, and measure how much of the clean performance of a downstream model is recovered.
 
 | Dataset | Corruption | Downstream task |
